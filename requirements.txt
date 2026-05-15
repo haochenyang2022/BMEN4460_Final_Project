@@ -1,0 +1,13 @@
+numpy
+tifffile
+czifile
+scikit-image
+trimesh
+matplotlib
+torch
+scikit-learn
+umap-learn
+joblib
+n2v
+cellpose
+jupyter

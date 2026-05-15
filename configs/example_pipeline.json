@@ -1,0 +1,91 @@
+{
+  "stages": ["read", "denoise", "cellpose", "geometry", "train_ae", "analysis"],
+  "data": {
+    "root": "DATA/260330_ID479_laminB3",
+    "glob": "*.czi",
+    "skip_stems": ["settings"],
+    "channel": 2,
+    "layout": [0, 0, "channel", 0, "z", "y", "x", 0],
+    "voxel_size_um": [0.3, 0.1, 0.1]
+  },
+  "outputs": {
+    "root": "outputs/final_project_demo"
+  },
+  "read": {
+    "export_tiff": false,
+    "raw_suffix": "_raw_nuclei.tif"
+  },
+  "denoise": {
+    "enabled": true,
+    "train": false,
+    "predict": true,
+    "model_dir": "models",
+    "model_name": "n2v_nuclei_3d_all",
+    "model_mode": "3d",
+    "n_tiles_3d": [2, 4, 4, 1],
+    "crop_size": 0,
+    "max_z": 0,
+    "overwrite": false
+  },
+  "cellpose": {
+    "enabled": true,
+    "train": false,
+    "segment": true,
+    "train_data_root": "DATA/260330_ID479_laminB3",
+    "image_suffix": "_n2v_3d.tif",
+    "annotation_suffix": "_anno.tif",
+    "segmentation_suffix": "_seg.tif",
+    "model_dir": "models",
+    "model_name": "cellpose_n2v_final",
+    "pretrained_model": "cpsam",
+    "epochs": 100,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0001,
+    "batch_size": 4,
+    "gpu": true,
+    "do_3d": true,
+    "diameter": null,
+    "anisotropy": null,
+    "channels": [0, 0],
+    "overwrite": false
+  },
+  "geometry": {
+    "enabled": true,
+    "mask_suffix": "_seg.tif",
+    "n_points": 1024,
+    "min_voxels": 100,
+    "smooth": false,
+    "smooth_sigma_um": 0.1,
+    "save_mesh": true,
+    "save_pointcloud": true,
+    "center_points": true
+  },
+  "autoencoder": {
+    "enabled": true,
+    "latent_dim": 128,
+    "k": 20,
+    "emb_dims": 512,
+    "encoder_dropout": 0.1,
+    "epochs": 100,
+    "batch_size": 8,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "chamfer_weight": 1.0,
+    "relative_weight": 0.0,
+    "relative_mode": "knn",
+    "knn_k": 16,
+    "device": "auto",
+    "normalize": true,
+    "random_state": 0
+  },
+  "analysis": {
+    "enabled": true,
+    "labels_csv": null,
+    "id_column": "id",
+    "label_column": "label",
+    "n_neighbors": 15,
+    "min_dist": 0.1,
+    "random_state": 42,
+    "classifier": "logistic_regression"
+  }
+}
